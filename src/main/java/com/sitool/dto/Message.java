@@ -11,7 +11,7 @@ public class Message {
     private final String from;
     private final String body;
 
-    public Message( String from, String body ) {
+    public Message(String from, String body) {
         this.from = from;
         this.body = body;
     }

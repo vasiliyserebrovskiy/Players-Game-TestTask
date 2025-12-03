@@ -4,8 +4,8 @@ import com.sitool.dto.Message;
 
 /**
  * Interface MessageTransfer
- * Define method for message delivery.
+ * Defines a method for delivering messages.
  */
 public interface MessageTransfer {
-    void send(String targetId, Message message) throws Exception;
+    void send(String targetId, Message message);
 }

@@ -6,6 +6,13 @@ import com.sitool.transfer.SocketTransfer;
 
 import java.io.PrintWriter;
 
+/**
+ * Class Player2App
+ * Entry point for the second player application.
+ * Connects to the message router server on localhost:9000,
+ * registers the player with ID "player2", and starts threads for
+ * listening to incoming messages and handling player actions.
+ */
 public class Player2App {
     public static void main(String[] args) throws Exception {
         SocketTransfer transfer = new SocketTransfer("localhost", 9000);

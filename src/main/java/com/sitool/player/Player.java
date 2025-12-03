@@ -30,12 +30,14 @@ public class Player implements Runnable {
 
     public void receiveMessage(Message message) {
         System.out.println("Receive " + message);
+        System.out.flush();
         ingoingCounter++;
         inbox.add(message);
     }
 
     public void sendMessage(String targetId, String body) {
         System.out.println("Sending to " + targetId + " body: " + body);
+        System.out.flush();
         outgoingCounter++;
         Message message = new Message(this.id, targetId, body);
         transfer.send(targetId, message);
@@ -55,6 +57,7 @@ public class Player implements Runnable {
             }
         } catch (InterruptedException e) {
             System.out.printf("Player %s thread interrupted %s\n", id, e.getMessage());
+            System.out.flush();
             Thread.currentThread().interrupt();
         }
     }

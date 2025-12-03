@@ -3,10 +3,13 @@ package com.sitool.transfer;
 import com.sitool.dto.Message;
 
 /**
- * Class MessageCodec
- * Serializes and deserializes Message objects for transfer between players.
- * - encode: method converts a message into a delimited string,
- * - decode: method reconstructs a Message instance from a string.
+ * Class MessageCodec.
+ * Provides utility methods for serializing and deserializing Message objects
+ * specifically for socket-based communication.
+ *
+ * Functions:
+ * - encode: converts a Message into a delimited string representation
+ * - decode: reconstructs a Message instance from its serialized string form
  */
 public class MessageCodec {
     public static String encode(Message msg) {

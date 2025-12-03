@@ -14,8 +14,19 @@ import java.util.concurrent.CountDownLatch;
 
 
 /**
- * Class MessageRouterServer
- * A simple server that routes messages between connected players.
+ * Class MessageRouterServer.
+ * A lightweight socket-based message routing server used to relay messages
+ * between connected player applications.
+ *
+ * Fields:
+ * - clients: a thread-safe map storing connected players and their output streams
+ * - maxPlayers: maximum number of players the server expects to connect
+ *
+ * Functionality:
+ * - start: opens a server socket, accepts incoming player connections,
+ *          and waits until all players finish communication
+ * - handleClient: processes incoming messages from a single connected player,
+ *                 decodes them, and forwards them to the target recipient
  */
 public class MessageRouterServer {
     private final Map<String, PrintWriter> clients = new ConcurrentHashMap<>();
@@ -61,7 +72,6 @@ public class MessageRouterServer {
                         String line = in.readLine();
                         if (line == null) break;
 
-                        // A simple check to avoid falling on data curves
                         if (!line.trim().isEmpty()) {
                             try {
                                 Message msg = MessageCodec.decode(line);
@@ -89,7 +99,6 @@ public class MessageRouterServer {
                 socket.close();
             } catch (Exception ignored) {}
 
-            // Reducing the active player counter
             latch.countDown();
         }
     }

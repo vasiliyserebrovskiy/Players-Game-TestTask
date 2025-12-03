@@ -7,8 +7,16 @@ import java.io.PrintWriter;
 import java.net.Socket;
 
 /**
- * Class SocketTransfer
- * Sends messages to a server using a TCP socket connection.
+ * Class SocketTransfer.
+ * Sends Message objects to a message router server over a TCP socket connection.
+ *
+ * Fields:
+ * - socket: the underlying TCP socket connected to the server
+ * - out: the PrintWriter used to send serialized messages over the socket
+ *
+ * Functionality:
+ * - send: encodes a Message and sends it to the server
+ * - getSocket: returns the underlying Socket instance
  */
 public class SocketTransfer implements MessageTransfer {
     private final Socket socket;

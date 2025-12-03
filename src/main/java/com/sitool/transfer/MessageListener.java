@@ -8,8 +8,16 @@ import java.io.InputStreamReader;
 import java.net.Socket;
 
 /**
- * Class MessageListener
- * Listens for incoming messages from a socket and delivers them to a player.
+ * Class MessageListener.
+ * Listens for incoming messages on a socket and delivers them to a specific Player.
+ *
+ * Fields:
+ * - player: the player who will receive the incoming messages
+ * - socket: the socket from which messages are read
+ *
+ * Functionality:
+ * - run: continuously reads lines from the socket, decodes them into Message objects,
+ *        and passes them to the player's receiveMessage method
  */
 public class MessageListener implements Runnable {
     private final Player player;

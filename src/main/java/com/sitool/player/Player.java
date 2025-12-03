@@ -11,10 +11,18 @@ import java.util.concurrent.LinkedBlockingQueue;
  * Class Player.
  * Represents a player who can send and receive messages.
  *
+ * Fields:
+ * - id: unique identifier of the player
+ * - transfer: message transfer mechanism (in-memory or socket-based)
+ * - inbox: thread-safe queue storing incoming messages
+ * - ingoingCounter: number of messages the player has received
+ * - outgoingCounter: number of messages the player has sent
+ * - initiator: defines whether the player sends the first message
+ *
  * Methods:
  * - receiveMessage: receives a message from another player
  * - sendMessage: sends a message to another player
- * - run: main method to run the player in a thread
+ * - run: executes player logic in a separate thread
  */
 public class Player implements Runnable {
     private final String id;

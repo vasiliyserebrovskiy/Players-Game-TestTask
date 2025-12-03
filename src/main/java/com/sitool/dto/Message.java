@@ -9,15 +9,21 @@ package com.sitool.dto;
  */
 public class Message {
     private final String from;
+    private final String to;
     private final String body;
 
-    public Message(String from, String body) {
+    public Message(String from, String to, String body) {
         this.from = from;
+        this.to = to;
         this.body = body;
     }
 
     public String getFrom() {
         return from;
+    }
+
+    public String getTo() {
+        return to;
     }
 
     public String getBody() {
@@ -26,8 +32,9 @@ public class Message {
 
     @Override
     public String toString() {
-        return "Message {" +
+        return "Message{" +
                 "from='" + from + '\'' +
+                ", to='" + to + '\'' +
                 ", body='" + body + '\'' +
                 '}';
     }

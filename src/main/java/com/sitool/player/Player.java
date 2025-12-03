@@ -29,31 +29,29 @@ public class Player implements Runnable {
     }
 
     public void receiveMessage(Message message) {
+        System.out.println("Receive " + message);
         ingoingCounter++;
         inbox.add(message);
     }
 
     public void sendMessage(String targetId, String body) {
+        System.out.println("Sending to " + targetId + " body: " + body);
         outgoingCounter++;
-        Message message = new Message(targetId, body);
+        Message message = new Message(this.id, targetId, body);
         transfer.send(targetId, message);
     }
 
     @Override
     public void run() {
         try {
-            if (initiator) {
+            if (initiator)
                 sendMessage("player2", "my message " + outgoingCounter);
-            }
+
 
             while (ingoingCounter < 10 && outgoingCounter < 10) {
                 Message msg = inbox.take();
-                System.out.println(id + " received: " + msg.getBody());
                 String reply = msg.getBody() + "-" + outgoingCounter;
                 sendMessage(msg.getFrom(), reply);
-//                if (ingoingCounter >= 10 && outgoingCounter >= 10) {
-//                    break;
-//                }
             }
         } catch (InterruptedException e) {
             System.out.printf("Player %s thread interrupted %s\n", id, e.getMessage());

@@ -16,8 +16,10 @@ public class InMemoryTransfer implements MessageTransfer {
     @Override
     public void send(String toPlayerId, Message message) {
         Player target = players.get(toPlayerId);
-        if (target == null) {
+        if (target != null) {
             target.receiveMessage(message);
+        } else {
+            System.out.println("Player " + toPlayerId + " not found!");
         }
     }
 

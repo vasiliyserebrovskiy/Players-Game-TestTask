@@ -2,9 +2,11 @@ package com.sitool.player;
 
 import com.sitool.dto.Message;
 import com.sitool.transfer.MessageTransfer;
+import com.sitool.transfer.SocketTransfer;
 
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Class Player.
@@ -12,7 +14,7 @@ import java.util.concurrent.LinkedBlockingQueue;
  */
 public class Player implements Runnable {
     private final String id;
-    private final MessageTransfer transfer; // define transfer mechanism using interface!
+    private final MessageTransfer transfer;
     private final BlockingQueue<Message> inbox = new LinkedBlockingQueue<>();
     private int ingoingCounter = 0;
     private int outgoingCounter = 0;
@@ -30,14 +32,12 @@ public class Player implements Runnable {
 
     public void receiveMessage(Message message) {
         System.out.println("Receive " + message);
-        System.out.flush();
         ingoingCounter++;
         inbox.add(message);
     }
 
     public void sendMessage(String targetId, String body) {
         System.out.println("Sending to " + targetId + " body: " + body);
-        System.out.flush();
         outgoingCounter++;
         Message message = new Message(this.id, targetId, body);
         transfer.send(targetId, message);
@@ -46,19 +46,28 @@ public class Player implements Runnable {
     @Override
     public void run() {
         try {
-            if (initiator)
-                sendMessage("player2", "my message " + outgoingCounter);
 
+            Thread.sleep(500);
+
+            if (initiator) {
+                sendMessage("player2", "my message " + outgoingCounter);
+            }
 
             while (ingoingCounter < 10 && outgoingCounter < 10) {
-                Message msg = inbox.take();
+                Message msg = inbox.take(); // блокируемся пока не придёт сообщение
                 String reply = msg.getBody() + "-" + outgoingCounter;
                 sendMessage(msg.getFrom(), reply);
             }
         } catch (InterruptedException e) {
-            System.out.printf("Player %s thread interrupted %s\n", id, e.getMessage());
-            System.out.flush();
             Thread.currentThread().interrupt();
+        } finally {
+            System.out.println(id + " finished, closing socket");
+            try {
+                if (transfer instanceof SocketTransfer) {
+                    SocketTransfer st = (SocketTransfer) transfer;
+                    st.getSocket().close();
+                }
+            } catch (Exception ignored) {}
         }
     }
 }

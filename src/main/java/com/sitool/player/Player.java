@@ -6,11 +6,15 @@ import com.sitool.transfer.SocketTransfer;
 
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Class Player.
- * Defines a player who can send and receive messages.
+ * Represents a player who can send and receive messages.
+ *
+ * Methods:
+ * - receiveMessage: receives a message from another player
+ * - sendMessage: sends a message to another player
+ * - run: main method to run the player in a thread
  */
 public class Player implements Runnable {
     private final String id;
@@ -54,7 +58,7 @@ public class Player implements Runnable {
             }
 
             while (ingoingCounter < 10 && outgoingCounter < 10) {
-                Message msg = inbox.take(); // блокируемся пока не придёт сообщение
+                Message msg = inbox.take();
                 String reply = msg.getBody() + "-" + outgoingCounter;
                 sendMessage(msg.getFrom(), reply);
             }

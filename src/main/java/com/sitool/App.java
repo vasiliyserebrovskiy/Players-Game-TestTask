@@ -4,8 +4,11 @@ import com.sitool.player.Player;
 import com.sitool.transfer.InMemoryTransfer;
 
 /**
- * Hello world!
- *
+ * App class to run the application in a single process.
+ * <p>
+ * It creates two players and an in-memory transfer mechanism,
+ * registers the players, starts them in separate threads,
+ * and waits for them to finish sending and receiving messages.
  */
 public class App {
     public static void main(String[] args) {

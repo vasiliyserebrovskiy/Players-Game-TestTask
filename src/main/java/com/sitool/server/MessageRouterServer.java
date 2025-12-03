@@ -29,24 +29,17 @@ public class MessageRouterServer {
         ServerSocket serverSocket = new ServerSocket(port);
         System.out.println("Server started on port " + port);
 
-        // Используем Latch, чтобы дождаться отключения всех игроков
         CountDownLatch disconnectLatch = new CountDownLatch(maxPlayers);
 
-        // 1️⃣ Цикл строго по количеству подключений
-        // Мы точно знаем, сколько раз нужно вызвать accept()
         for (int i = 0; i < maxPlayers; i++) {
             Socket socket = serverSocket.accept();
-            // Передаем latch в метод обработки
             new Thread(() -> handleClient(socket, disconnectLatch)).start();
         }
 
         System.out.println("All players connected sockets established.");
 
-        // 2️⃣ Ждём, пока счетчик не станет равен 0 (все игроки выйдут)
-        // Это заменяет ваш цикл while(!clients.isEmpty()) и sleep
         disconnectLatch.await();
 
-        // 3️⃣ Закрываем сервер
         serverSocket.close();
         System.out.println("Server shutting down, all players finished");
     }
@@ -68,7 +61,7 @@ public class MessageRouterServer {
                         String line = in.readLine();
                         if (line == null) break;
 
-                        // Простая проверка, чтобы не падать на кривых данных
+                        // A simple check to avoid falling on data curves
                         if (!line.trim().isEmpty()) {
                             try {
                                 Message msg = MessageCodec.decode(line);
@@ -96,7 +89,7 @@ public class MessageRouterServer {
                 socket.close();
             } catch (Exception ignored) {}
 
-            // ВАЖНО: Уменьшаем счетчик активных игроков
+            // Reducing the active player counter
             latch.countDown();
         }
     }

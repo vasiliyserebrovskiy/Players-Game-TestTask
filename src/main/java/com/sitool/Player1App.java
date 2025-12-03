@@ -7,11 +7,14 @@ import com.sitool.transfer.SocketTransfer;
 import java.io.PrintWriter;
 
 /**
- * Class Player1App
+ * Player1App class.
  * Entry point for the first player application.
- * Connects to the message router server on localhost:9000,
- * registers the player with ID "player1", and starts threads for
- * listening to incoming messages and handling player actions.
+ *
+ * This application:
+ * - connects to the message router server on localhost:9000,
+ * - registers the player with ID "player1",
+ * - starts a listener thread for incoming messages,
+ * - starts the main player thread for sending messages.
  */
 public class Player1App {
     public static void main(String[] args) throws Exception {
